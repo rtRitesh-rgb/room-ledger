@@ -15,6 +15,7 @@ import { Toaster } from "@/components/ui/sonner";
 import { AppGate } from "@/components/Shell";
 import { THEME_INIT_SCRIPT } from "@/lib/theme";
 import { registerServiceWorker } from "@/lib/pwa";
+import { UpdateBanner } from "@/components/UpdateBanner";
 
 function NotFoundComponent() {
   return (
@@ -132,6 +133,7 @@ function RootComponent() {
         <Outlet />
       </AppGate>
       <Toaster position="top-center" richColors />
+      <UpdateBanner />
     </>
   );
 }

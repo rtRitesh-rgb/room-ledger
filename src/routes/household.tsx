@@ -13,6 +13,7 @@ import { AmountInput } from "@/components/AmountInput";
 import { DailyLimitCard } from "@/components/DailyLimit";
 import { ICON_NAMES } from "@/components/category-icons";
 import { ThemeToggle } from "@/components/Shell";
+import { UpdateCheckCard } from "@/components/UpdateBanner";
 import { useLedger } from "@/lib/data";
 import { notifyManager } from "@/lib/notifications";
 import { friendlyError } from "@/lib/errors";
@@ -321,6 +322,7 @@ function SettingsTab(): ReactNode {
         {!isAdmin ? <AdminNote /> : null}
       </section>
       <section className="panel space-y-3 p-4"><h2 className="font-bold">Appearance</h2><ThemeToggle full /></section>
+      <UpdateCheckCard />
       <section className="panel space-y-3 p-4"><h2 className="font-bold">Your profile</h2>
         <div><Label htmlFor="upi">Your UPI ID</Label><div className="mt-1.5 flex gap-2"><Input id="upi" className="h-11" value={upi} onChange={(e) => setUpi(e.target.value)} placeholder="name@bank" /><Button className="h-11" onClick={() => void run(() => updateMyUpi(me!.id, upi.trim()), "UPI saved")}>Save</Button></div></div>
         <p className="text-xs text-muted-foreground">Signed in as {user?.email}</p>

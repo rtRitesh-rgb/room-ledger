@@ -43,3 +43,19 @@ Android Studio's bundled Java runtime available:
 cd android
 .\gradlew.bat app:assembleDebug
 ```
+
+## APK updates (banner → Update → install)
+
+Web changes reach the app by deploying the site. A **new APK** is delivered by an update banner:
+
+1. One-time: run `supabase/app-updates-storage.sql` in the Supabase project that holds your receipts, and put
+   `SUPABASE_SERVICE_ROLE_KEY=<legacy service_role JWT, starts with eyJ>` in your local `.env` (never a `VITE_` variable,
+   never committed). `SUPABASE_URL` defaults to `VITE_RECEIPTS_SUPABASE_URL`. A key that isn't a JWT gives "Invalid Compact JWS".
+2. `npm run release` – bumps `src/lib/appVersion.ts` and `android/app/build.gradle`, runs `npm run build` and `npx cap sync android`.
+3. Build the APK in Android Studio (or `android\gradlew.bat app:assembleDebug`). Always sign with the same key as the installed app.
+4. `npm run publish:update -- "android/app/build/outputs/apk/debug/app-debug.apk" "What's new"` (add `--required` to hide **Later**).
+   It uploads the APK (resumable, 6 MB chunks) and only then publishes `version.json`.
+5. Installed apps compare `version.json`'s `build` with their own build on open/resume and show the banner. Settings → **Check for updates** does it manually.
+
+Tapping **Update** hands the APK link to Android, which downloads it and asks to confirm the install (first time it may ask to allow
+installs from the browser). Deploy the site with this change and install one fresh APK first; older APKs can't read their own build.

@@ -10,15 +10,18 @@
     "preview": "vite preview",
     "lint": "eslint .",
     "format": "prettier --write .",
-    "test": "node --test src/lib/ledger.test.ts src/lib/calc.test.ts src/lib/fixed.test.ts src/lib/grocery.test.ts scripts/transform.test.mjs scripts/fix-fixed-charges.test.mjs",
+    "test": "node --test src/lib/ledger.test.ts src/lib/calc.test.ts src/lib/fixed.test.ts src/lib/grocery.test.ts scripts/transform.test.mjs scripts/fix-fixed-charges.test.mjs scripts/release.test.mjs scripts/publish-update.test.mjs",
     "typecheck": "tsc --noEmit",
-    "migrate": "node scripts/migrate-supabase-to-firestore.mjs"
+    "migrate": "node scripts/migrate-supabase-to-firestore.mjs",
+    "release": "node scripts/release.mjs",
+    "publish:update": "node scripts/publish-update.mjs"
   },
   "overrides": {
     "rolldown": "1.2.1"
   },
   "dependencies": {
     "@capacitor/android": "7.6.9",
+    "@capacitor/app": "^7.1.2",
     "@capacitor/core": "7.6.9",
     "@capacitor/geolocation": "^7.1.8",
     "@capacitor/local-notifications": "7.0.7",
